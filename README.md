@@ -43,18 +43,20 @@ the application during the build.
    to match your actual menu before running it. Re-running the script does not
    insert duplicate slugs. Set
    `NEXT_PUBLIC_STORE_CURRENCY=INR` so displayed prices match the seed.
-4. Configure the Supabase Auth site URL and redirect URLs for local development
+4. Configure the Supabase Auth Site URL and redirect URLs for local development
    and your deployed domain. Email confirmation behavior is controlled in
-   Supabase Auth.
+   Supabase Auth. Password recovery returns through `/auth/callback` before
+   opening `/reset-password`, so the callback must be allowed too.
 5. To enable Google sign-in, enable the Google provider in Supabase Auth and
    configure its Google OAuth client ID and secret in the Supabase dashboard.
    In Google Cloud, add Supabase's callback URL
    (`https://<project-ref>.supabase.co/auth/v1/callback`) as an authorized
-   redirect URI. Add your app callback URLs (for example,
-   `http://localhost:3000/auth/callback` and
-   `https://your-domain.example/auth/callback`) to Supabase's allowed redirect
-   URLs. Keep the Google client secret in Supabase; it is not an application
-   environment variable.
+   redirect URI and your app origin (`https://frostyscoop.vercel.app`) as an
+   authorized JavaScript origin. Set Supabase's Site URL to
+   `https://frostyscoop.vercel.app` and allow
+   `https://frostyscoop.vercel.app/auth/callback` plus
+   `http://localhost:3000/auth/callback`. Keep the Google client secret in
+   Supabase; it is not an application environment variable.
 6. Create an account through `/register`. After confirming the account if
    required, promote only the intended operator account to admin in the SQL
    Editor:

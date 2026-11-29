@@ -1,8 +1,11 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieMethodsServer } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import type { Database } from "@/lib/supabase/database.types";
+import { SUPABASE_AUTH_COOKIE_OPTIONS } from "@/lib/supabase/config";
 
-export async function getSupabaseServerClient() {
+export async function getSupabaseServerClient(
+  cookieMethods?: CookieMethodsServer,
+) {
   const cookieStore = await cookies();
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -10,10 +13,9 @@ export async function getSupabaseServerClient() {
   if (!url || !key) return null;
 
   return createServerClient<Database>(url, key, {
-    cookies: {
-      getAll() {
-        return cookieStore.getAll();
-      },
+    cookieOptions: SUPABASE_AUTH_COOKIE_OPTIONS,
+    cookies: cookieMethods ?? {
+      getAll: () => cookieStore.getAll(),
       setAll(cookiesToSet) {
         try {
           cookiesToSet.forEach(({ name, value, options }) =>

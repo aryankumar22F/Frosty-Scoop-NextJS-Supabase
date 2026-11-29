@@ -2,6 +2,7 @@
 
 import { createBrowserClient } from "@supabase/ssr";
 import type { Database } from "@/lib/supabase/database.types";
+import { SUPABASE_AUTH_COOKIE_OPTIONS } from "@/lib/supabase/config";
 
 let client: ReturnType<typeof createBrowserClient<Database>> | null = null;
 
@@ -12,6 +13,7 @@ export function getSupabaseBrowserClient() {
   if (!url || !key) return null;
 
   client ??= createBrowserClient<Database>(url, key, {
+    cookieOptions: SUPABASE_AUTH_COOKIE_OPTIONS,
     auth: { flowType: "pkce" },
   });
   return client;

@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { getAuthCallbackUrl } from "@/lib/supabase/config";
 
 type FieldName = "name" | "email" | "password" | "confirmPassword" | "terms";
 type FieldErrors = Partial<Record<FieldName, string>>;
@@ -17,7 +18,7 @@ function getOAuthErrorMessage(authError?: string) {
   if (authError === "auth_unavailable") {
     return "Sign-in is temporarily unavailable. Please try again later.";
   }
-  return "Google sign-in couldn’t be completed. Please try again.";
+  return "Google couldn’t complete the verification. Try another option on Google’s sign-in page, or use email and password instead.";
 }
 
 function getAuthErrorMessage(
@@ -68,6 +69,7 @@ export function AuthForm({
   oauthError?: string;
 }) {
   const router = useRouter();
+  const oauthRequestInProgress = useRef(false);
   const [error, setError] = useState(() => getOAuthErrorMessage(oauthError));
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState<"email" | "google" | null>(null);
@@ -85,6 +87,16 @@ export function AuthForm({
   ];
   const passwordStrength = passwordChecks.filter(Boolean).length;
   const strengthLabels = ["Too short", "Getting there", "Good", "Strong"];
+
+  useEffect(() => {
+    function restoreOAuthButton() {
+      oauthRequestInProgress.current = false;
+      setBusy((current) => (current === "google" ? null : current));
+    }
+
+    window.addEventListener("pageshow", restoreOAuthButton);
+    return () => window.removeEventListener("pageshow", restoreOAuthButton);
+  }, []);
 
   function setFieldError(field: FieldName, value: string) {
     setFieldErrors((current) => ({ ...current, [field]: value }));
@@ -149,6 +161,10 @@ export function AuthForm({
             password,
             options: {
               data: { display_name: name },
+              emailRedirectTo: getAuthCallbackUrl(
+                window.location.origin,
+                getAuthReturnPath(),
+              ),
             },
           })
         : await supabase.auth.signInWithPassword({ email, password });
@@ -184,6 +200,7 @@ export function AuthForm({
   }
 
   async function signInWithGoogle() {
+    if (oauthRequestInProgress.current) return;
     setError("");
     setMessage("");
     if (isRegister && !termsAccepted) {
@@ -198,27 +215,34 @@ export function AuthForm({
       return;
     }
 
+    oauthRequestInProgress.current = true;
     setBusy("google");
+    let redirectStarted = false;
     try {
-      const callbackUrl = new URL("/auth/callback", window.location.origin);
-      callbackUrl.searchParams.set("next", getAuthReturnPath());
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: callbackUrl.toString(),
-          queryParams: { prompt: "select_account" },
+          redirectTo: getAuthCallbackUrl(
+            window.location.origin,
+            getAuthReturnPath(),
+          ),
         },
       });
 
       if (oauthError) {
         console.error("Google OAuth could not be started.", oauthError);
         setError("Google sign-in couldn’t be started. Please try again.");
+      } else {
+        redirectStarted = true;
       }
     } catch (oauthError) {
       console.error("Google OAuth request failed.", oauthError);
       setError("Google sign-in couldn’t be started. Please try again.");
     } finally {
-      setBusy(null);
+      if (!redirectStarted) {
+        oauthRequestInProgress.current = false;
+        setBusy(null);
+      }
     }
   }
 
@@ -284,9 +308,15 @@ export function AuthForm({
             {busy === "google" ? "Connecting to Google…" : "Continue with Google"}
           </button>
 
+          {!isRegister && (
+            <p className="auth-email-alternative">
+              <Link href="#email-login">Try email and password instead</Link>
+            </p>
+          )}
+
           <div className="auth-divider"><span>or continue with email</span></div>
 
-          <form className="form-stack auth-form" onSubmit={submit} noValidate>
+          <form id="email-login" className="form-stack auth-form" onSubmit={submit} noValidate>
             {isRegister && (
               <label className="form-label">
                 Full name
@@ -411,6 +441,12 @@ export function AuthForm({
                 </label>
 
               </>
+            )}
+
+            {!isRegister && (
+              <Link className="auth-recovery-link" href="/forgot-password">
+                Forgot password?
+              </Link>
             )}
 
             <button className="button-primary form-submit" type="submit" disabled={busy !== null}>

@@ -1181,6 +1181,39 @@ button.text-link-button:disabled {
   width: min(430px, 100%);
 }
 
+.auth-recovery-page {
+  background: var(--paper);
+}
+
+.auth-recovery-card {
+  width: min(480px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 16px 50px rgb(41 33 31 / 6%);
+}
+
+.auth-email-alternative,
+.auth-recovery-link {
+  color: var(--pink-deep);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: underline;
+}
+
+.auth-email-alternative {
+  margin: 10px 0 0;
+}
+
+.auth-recovery-continue {
+  display: inline-flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
 .auth-intro h1,
 .contact-intro h1 {
   margin-top: 12px;
