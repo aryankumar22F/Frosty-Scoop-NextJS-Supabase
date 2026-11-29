@@ -38,6 +38,17 @@ function getAuthErrorMessage(
     : "Your email or password could not be verified. Please check them and try again.";
 }
 
+function getAuthReturnPath() {
+  const requestedPath = new URLSearchParams(window.location.search).get("next");
+  if (!requestedPath?.startsWith("/") || requestedPath.startsWith("//")) {
+    return "/account/favourites";
+  }
+
+  const destination = new URL(requestedPath, window.location.origin);
+  if (destination.origin !== window.location.origin) return "/account/favourites";
+  return `${destination.pathname}${destination.search}${destination.hash}`;
+}
+
 function GoogleMark() {
   return (
     <svg className="google-mark" viewBox="0 0 48 48" aria-hidden="true">
@@ -126,7 +137,7 @@ export function AuthForm({
 
     const supabase = getSupabaseBrowserClient();
     if (!supabase) {
-      setError("Sign-in is unavailable right now. Please try again later.");
+      setError("Supabase isn’t configured yet. Add the project URL and anon key to your environment, then try again.");
       return;
     }
 
@@ -154,14 +165,15 @@ export function AuthForm({
 
       if (isRegister) {
         setMessage("Your account is ready. Welcome to Frosty Scoop!");
+        const returnPath = getAuthReturnPath();
         window.setTimeout(() => {
-          router.push("/account/favourites");
+          router.push(returnPath);
           router.refresh();
         }, 700);
         return;
       }
 
-      router.push("/account/favourites");
+      router.push(getAuthReturnPath());
       router.refresh();
     } catch (requestError) {
       console.error("Authentication request failed.", requestError);
@@ -182,17 +194,18 @@ export function AuthForm({
 
     const supabase = getSupabaseBrowserClient();
     if (!supabase) {
-      setError("Sign-in is unavailable right now. Please try again later.");
+      setError("Supabase isn’t configured yet. Add the project URL and anon key to your environment, then try again.");
       return;
     }
 
     setBusy("google");
     try {
-      const redirectTo = `${window.location.origin}/auth/callback`;
+      const callbackUrl = new URL("/auth/callback", window.location.origin);
+      callbackUrl.searchParams.set("next", getAuthReturnPath());
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo,
+          redirectTo: callbackUrl.toString(),
           queryParams: { prompt: "select_account" },
         },
       });

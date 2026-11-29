@@ -9,11 +9,13 @@ import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 export function ProductCard({
   product,
   showFavourite = true,
+  showDetails = true,
 }: {
   product: Product;
   showFavourite?: boolean;
+  showDetails?: boolean;
 }) {
-  const { addToCart, currency } = useStore();
+  const { addToCart, currency, previewMode } = useStore();
   const [favourite, setFavourite] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -116,7 +118,11 @@ export function ProductCard({
       </div>
       <div className="product-copy">
         <div className="product-title-row">
-          <h3><Link href={`/menu/${product.slug}`}>{product.name}</Link></h3>
+          <h3>
+            {!previewMode && showDetails
+              ? <Link href={`/menu/${product.slug}`}>{product.name}</Link>
+              : product.name}
+          </h3>
           <span className="product-price">
             {new Intl.NumberFormat("en-US", { style: "currency", currency }).format(product.price)}
           </span>

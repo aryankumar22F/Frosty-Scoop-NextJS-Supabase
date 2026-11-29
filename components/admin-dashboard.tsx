@@ -177,7 +177,7 @@ export function AdminDashboard({ initialError = "" }: { initialError?: string })
                   </select>
                 </label>
                 <label className="form-label">Image URL (HTTPS)
-                  <input className="form-input" name="imageUrl" type="url" pattern="https://.*" defaultValue={editing?.imageUrl ?? ""} required />
+                  <input className="form-input" name="imageUrl" type="text" inputMode="url" placeholder="https://… or /images/…" defaultValue={editing?.imageUrl ?? ""} required />
                 </label>
                 <label className="form-label">Badge (optional)
                   <input className="form-input" name="badge" maxLength={40} defaultValue={editing?.badge ?? ""} />

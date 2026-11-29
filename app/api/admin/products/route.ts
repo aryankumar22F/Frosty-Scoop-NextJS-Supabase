@@ -36,9 +36,17 @@ function parseProduct(input: ProductInput) {
   if (typeof category !== "string" || !categories.includes(category as ProductCategory)) {
     return { error: "Choose a valid product category." } as const;
   }
+  const safeLocalImage =
+    imageUrl.startsWith("/images/") &&
+    !imageUrl.includes("\\") &&
+    !imageUrl.split("/").includes("..");
+  let safeRemoteImage = false;
   try {
-    if (new URL(imageUrl).protocol !== "https:") throw new Error("Image URL must use HTTPS.");
+    safeRemoteImage = new URL(imageUrl).protocol === "https:";
   } catch {
+    safeRemoteImage = false;
+  }
+  if (!safeLocalImage && !safeRemoteImage) {
     return { error: "Enter a valid HTTPS image URL." } as const;
   }
   if (badge.length > 40) return { error: "Keep the product badge under 40 characters." } as const;

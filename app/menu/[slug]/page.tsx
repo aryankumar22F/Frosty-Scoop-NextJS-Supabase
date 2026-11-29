@@ -91,14 +91,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
   }).format(selected.price);
 
   return (
-    <main>
+    <div>
       <section className="product-detail">
         <div className="section-wrap product-detail-grid">
           <div
             className="product-detail-image"
             role="img"
             aria-label={selected.name}
-            style={{ backgroundImage: `url("${selected.imageUrl}")` }}
+            style={{ backgroundImage: `url(${JSON.stringify(selected.imageUrl)})` }}
           />
           <div className="product-detail-copy">
             {selected.badge && <span className="product-badge detail-badge">{selected.badge}</span>}
@@ -106,7 +106,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
             <h1 className="section-heading">{selected.name}</h1>
             <p className="product-detail-price">{formattedPrice}</p>
             <p>{selected.description}</p>
-            <ProductCard product={selected} showFavourite />
+            <ProductCard product={selected} showFavourite showDetails={false} />
           </div>
         </div>
       </section>
@@ -121,6 +121,6 @@ export default async function ProductDetailPage({ params }: PageProps) {
           </div>
         </section>
       )}
-    </main>
+    </div>
   );
 }

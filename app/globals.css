@@ -546,6 +546,10 @@ button.text-link-button:disabled {
   letter-spacing: -0.025em;
 }
 
+.product-title-row h3 a:hover {
+  color: var(--pink-deep);
+}
+
 .product-price {
   font-size: 12px;
   font-weight: 700;

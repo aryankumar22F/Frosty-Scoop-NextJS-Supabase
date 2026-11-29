@@ -175,8 +175,10 @@ export default function CartPage() {
               </form>
               {!previewMode && (
                 <p className="form-help">
-                  You&apos;ll need to be logged in. Your order is only confirmed
-                  after it has been saved successfully.
+                  You&apos;ll need to be logged in.{" "}
+                  <Link href="/login?next=%2Fcart">Log in or create an account</Link>{" "}
+                  to continue. Your order is only confirmed after it has been
+                  saved successfully.
                 </p>
               )}
             </aside>

@@ -1,8 +1,9 @@
 # Frosty Scoop
 
-A responsive Next.js 16 storefront for an ice cream parlour. The app loads its
-live menu and account data from Supabase; when Supabase is not configured, it
-falls back to an explicitly labelled preview catalogue.
+A responsive Next.js 16 storefront for an ice cream parlour. The live menu and
+account data load from Supabase. When Supabase is not configured, the site
+clearly reports that live catalogue data is unavailable instead of presenting
+sample products as the real menu.
 
 ## Run locally
 
@@ -36,11 +37,11 @@ the application during the build.
    Editor. It creates profiles, products, favourites, orders, order items,
    authentication profile creation, the transactional order function, and
    row-level security policies.
-3. To load the proposed seven-product starter menu, review and run
+3. To load the proposed 21-product starter menu, review and run
    [`supabase/seed-products.sql`](./supabase/seed-products.sql) in the SQL
    Editor. Its sample prices are in INR; adjust names, descriptions, and prices
-   to match your actual menu before running it. Re-running the script updates
-   its products by slug instead of inserting duplicates. Set
+   to match your actual menu before running it. Re-running the script does not
+   insert duplicate slugs. Set
    `NEXT_PUBLIC_STORE_CURRENCY=INR` so displayed prices match the seed.
 4. Configure the Supabase Auth site URL and redirect URLs for local development
    and your deployed domain. Email confirmation behavior is controlled in
@@ -84,10 +85,9 @@ treating the expected missing-session state as an authentication failure.
 
 ## Preview content and launch checklist
 
-- The sample flavours, prices, and locally stored Unsplash/Pexels photos in
-  `lib/catalog.ts` and `public/images/` are design-preview content, not a claim
-  about the real Frosty Scoop menu. They are replaced automatically by active
-  Supabase products after configuration.
+- Product and menu content lives in Supabase. The proposed seed menu contains
+  example names and prices; review it and replace anything that does not match
+  the real Frosty Scoop menu before running the seed SQL.
 - Live checkout remains unavailable until Supabase, a live product catalogue,
   and a valid store currency are configured.
 - The home page does not invent customer testimonials. Add real, approved

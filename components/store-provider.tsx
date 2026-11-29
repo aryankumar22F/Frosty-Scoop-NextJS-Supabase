@@ -72,13 +72,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
     fetch("/api/products")
       .then(async (response) => {
-        if (!response.ok) throw new Error("Could not load the menu.");
-        return (await response.json()) as {
+        const result = (await response.json()) as {
           products: Product[];
           preview: boolean;
           currency: string;
           currencyConfigured: boolean;
+          error?: string;
         };
+        if (!response.ok) throw new Error(result.error ?? "Could not load the menu.");
+        return result;
       })
       .then((data) => {
         setProducts(data.products);
@@ -93,7 +95,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       })
       .catch((error: unknown) => {
         console.error("Could not load products.", error);
-        setProductsError("The menu could not be loaded. Please try again.");
+        setProductsError(
+          error instanceof Error ? error.message : "The menu could not be loaded. Please try again.",
+        );
         setProductsLoading(false);
       });
 
