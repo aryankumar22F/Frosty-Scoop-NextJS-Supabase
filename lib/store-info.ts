@@ -10,8 +10,9 @@ export const storeInfo = {
 };
 
 export function getStoreDirectionsUrl(address = storeInfo.address) {
-  return address
-    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`
+  const destination = getStoreValue(address);
+  return destination
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`
     : "";
 }
 

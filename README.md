@@ -24,6 +24,10 @@ Set the environment values in `.env.local` before enabling live orders:
   contact details. Call, WhatsApp, and Google Maps directions use the configured
   values; opening hours are displayed only when configured.
 
+For Vercel, add these values to the appropriate project environment (including
+Production) and redeploy after changes. `NEXT_PUBLIC_*` values are embedded in
+the application during the build.
+
 ## Supabase setup
 
 1. Create a Supabase project, copy its URL and anon/publishable key to
