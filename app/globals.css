@@ -1489,7 +1489,7 @@ button.text-link-button:disabled {
 
 .footer-main {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
   gap: 35px;
   padding-bottom: 45px;
 }
@@ -1519,6 +1519,13 @@ button.text-link-button:disabled {
 
 .footer-links a:hover {
   color: white;
+}
+
+.footer-store-detail {
+  margin: 0;
+  color: #c6b7ad;
+  font-size: 11px;
+  line-height: 1.6;
 }
 
 .footer-label {

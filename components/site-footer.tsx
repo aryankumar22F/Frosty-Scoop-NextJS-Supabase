@@ -1,6 +1,16 @@
 import Link from "next/link";
+import {
+  getStoreDirectionsUrl,
+  getStorePhoneHref,
+  getStoreWhatsAppHref,
+  storeInfo,
+} from "@/lib/store-info";
 
 export function SiteFooter() {
+  const directionsUrl = getStoreDirectionsUrl();
+  const phoneHref = getStorePhoneHref();
+  const whatsappHref = getStoreWhatsAppHref();
+
   return (
     <footer className="site-footer">
       <div className="footer-main">
@@ -21,6 +31,24 @@ export function SiteFooter() {
           <Link href="/login">Log in</Link>
           <Link href="/register">Create account</Link>
           <Link href="/account/orders">Order history</Link>
+        </div>
+        <div className="footer-links">
+          <span className="footer-label">Visit us</span>
+          <p className="footer-store-detail">
+            {storeInfo.address || "Store address has not been added yet."}
+          </p>
+          {storeInfo.hours && <p className="footer-store-detail">{storeInfo.hours}</p>}
+          {directionsUrl && (
+            <a href={directionsUrl} target="_blank" rel="noopener noreferrer">
+              Get directions
+            </a>
+          )}
+          {phoneHref && <a href={phoneHref}>Call the parlour</a>}
+          {whatsappHref && (
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+              WhatsApp
+            </a>
+          )}
         </div>
       </div>
       <div className="footer-bottom">

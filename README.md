@@ -21,7 +21,8 @@ Set the environment values in `.env.local` before enabling live orders:
 - `NEXT_PUBLIC_STORE_CURRENCY` — valid three-letter ISO currency code.
 - `NEXT_PUBLIC_STORE_PHONE`, `NEXT_PUBLIC_STORE_WHATSAPP`,
   `NEXT_PUBLIC_STORE_ADDRESS`, and `NEXT_PUBLIC_STORE_HOURS` — real customer
-  contact details. Call, WhatsApp, and map links are only shown when configured.
+  contact details. Call, WhatsApp, and Google Maps directions use the configured
+  values; opening hours are displayed only when configured.
 
 ## Supabase setup
 

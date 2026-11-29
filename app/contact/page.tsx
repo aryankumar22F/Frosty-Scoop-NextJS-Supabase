@@ -1,24 +1,17 @@
 import type { Metadata } from "next";
-import { storeInfo } from "@/lib/store-info";
+import {
+  getStoreDirectionsUrl,
+  getStorePhoneHref,
+  getStoreWhatsAppHref,
+  storeInfo,
+} from "@/lib/store-info";
 
 export const metadata: Metadata = { title: "Visit & contact" };
 
-function phoneHref(phone: string) {
-  const cleaned = phone.replace(/[^\d+]/g, "");
-  return cleaned ? `tel:${cleaned}` : "";
-}
-
-function whatsappHref(phone: string) {
-  const digits = phone.replace(/\D/g, "");
-  return digits ? `https://wa.me/${digits}` : "";
-}
-
 export default function ContactPage() {
-  const phoneLink = phoneHref(storeInfo.phone);
-  const whatsappLink = whatsappHref(storeInfo.whatsapp || storeInfo.phone);
-  const mapsLink = storeInfo.address
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(storeInfo.address)}`
-    : "";
+  const phoneLink = getStorePhoneHref();
+  const whatsappLink = getStoreWhatsAppHref();
+  const mapsLink = getStoreDirectionsUrl();
 
   return (
     <>
@@ -38,10 +31,12 @@ export default function ContactPage() {
               <h2>Find us</h2>
               <p>{storeInfo.address || "Store address has not been added yet."}</p>
             </div>
-            <div>
-              <h2>Opening hours</h2>
-              <p>{storeInfo.hours || "Opening hours have not been added yet."}</p>
-            </div>
+            {storeInfo.hours && (
+              <div>
+                <h2>Opening hours</h2>
+                <p>{storeInfo.hours}</p>
+              </div>
+            )}
             <div>
               <h2>Say hello</h2>
               <p>{storeInfo.phone || "Phone number has not been added yet."}</p>
@@ -55,26 +50,20 @@ export default function ContactPage() {
               </a>
             )}
           </div>
-          {(!phoneLink || !whatsappLink || !mapsLink) && (
-            <p className="form-help">
-              Add your real store address, phone, WhatsApp number, and hours to
-              the environment settings to show those contact options.
-            </p>
-          )}
         </div>
         {mapsLink ? (
           <a
             className="contact-map-placeholder"
             href={mapsLink}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label={`Open ${storeInfo.address} in Google Maps`}
           >
-            Open directions in Google Maps ↗
+            Get directions in Google Maps ↗
           </a>
         ) : (
           <div className="contact-map-placeholder">
-            Add your store address<br />to enable directions
+            Directions are unavailable until a store address is configured.
           </div>
         )}
       </section>
