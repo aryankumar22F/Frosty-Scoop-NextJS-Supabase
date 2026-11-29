@@ -188,12 +188,11 @@ export function AuthForm({
 
     setBusy("google");
     try {
-      const callbackUrl = new URL("/auth/callback", window.location.origin);
-      callbackUrl.searchParams.set("next", "/account/favourites");
+      const redirectTo = `${window.location.origin}/auth/callback`;
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: callbackUrl.toString(),
+          redirectTo,
           queryParams: { prompt: "select_account" },
         },
       });
