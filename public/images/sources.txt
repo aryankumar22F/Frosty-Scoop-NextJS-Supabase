@@ -1,0 +1,24 @@
+Product photo source: Pexels (local WebP copies, resized to 1200x900).
+Pexels license: https://www.pexels.com/license/
+
+belgian-chocolate-scoop.webp: https://www.pexels.com/photo/39706407/
+classic-vanilla-bean.webp: https://www.pexels.com/photo/16962446/
+mango-tango.webp: https://www.pexels.com/photo/14608735/
+cookies-and-cream.webp: https://www.pexels.com/photo/6160894/
+mint-chocolate-chip.webp: https://www.pexels.com/photo/12833530/
+brownie-fudge-sundae.webp: https://www.pexels.com/photo/9501344/
+oreo-overload-sundae.webp: https://www.pexels.com/photo/1352281/
+caramel-crunch-sundae.webp: https://www.pexels.com/photo/12725758/
+banana-split-sundae.webp: https://www.pexels.com/photo/16560511/
+triple-chocolate-sundae.webp: https://www.pexels.com/photo/38371324/
+classic-vanilla-shake.webp: https://www.pexels.com/photo/28525197/
+strawberry-cream-shake.webp: https://www.pexels.com/photo/34711204/
+oreo-cookie-shake.webp: https://www.pexels.com/photo/6463660/
+mango-smoothie-shake.webp: https://www.pexels.com/photo/32938774/
+chocolate-fudge-shake.webp: https://www.pexels.com/photo/14662100/
+chocolate-malt-shake.webp: https://www.pexels.com/photo/28525200/
+royal-pista.webp: https://www.pexels.com/photo/16068057/
+rose-falooda-ice-cream.webp: https://www.pexels.com/photo/16560455/
+alphonso-mango-special.webp: https://www.pexels.com/photo/17653878/
+kesar-badam.webp: https://www.pexels.com/photo/6025811/
+dark-chocolate-truffle.webp: https://www.pexels.com/photo/6413433/

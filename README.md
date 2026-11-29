@@ -40,7 +40,16 @@ Set the environment values in `.env.local` before enabling live orders:
 4. Configure the Supabase Auth site URL and redirect URLs for local development
    and your deployed domain. Email confirmation behavior is controlled in
    Supabase Auth.
-5. Create an account through `/register`. After confirming the account if
+5. To enable Google sign-in, enable the Google provider in Supabase Auth and
+   configure its Google OAuth client ID and secret in the Supabase dashboard.
+   In Google Cloud, add Supabase's callback URL
+   (`https://<project-ref>.supabase.co/auth/v1/callback`) as an authorized
+   redirect URI. Add your app callback URLs (for example,
+   `http://localhost:3000/auth/callback` and
+   `https://your-domain.example/auth/callback`) to Supabase's allowed redirect
+   URLs. Keep the Google client secret in Supabase; it is not an application
+   environment variable.
+6. Create an account through `/register`. After confirming the account if
    required, promote only the intended operator account to admin in the SQL
    Editor:
 
@@ -50,7 +59,7 @@ Set the environment values in `.env.local` before enabling live orders:
    where email = 'your-admin-email@example.com';
    ```
 
-6. Sign in as that account, open `/admin`, and add or adjust the real menu products,
+7. Sign in as that account, open `/admin`, and add or adjust the real menu products,
    descriptions, prices, image URLs, and categories. Product changes and
    customer order status updates are protected by database RLS and a server
    role check.

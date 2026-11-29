@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { useStore } from "@/components/store-provider";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -115,7 +116,7 @@ export function ProductCard({
       </div>
       <div className="product-copy">
         <div className="product-title-row">
-          <h3>{product.name}</h3>
+          <h3><Link href={`/menu/${product.slug}`}>{product.name}</Link></h3>
           <span className="product-price">
             {new Intl.NumberFormat("en-US", { style: "currency", currency }).format(product.price)}
           </span>

@@ -4,17 +4,32 @@ import { useMemo, useState } from "react";
 import { ProductCard } from "@/components/product-card";
 import { useStore } from "@/components/store-provider";
 
-const categories = ["All", "Scoops", "Sundaes", "Shakes", "Special Flavours"];
+const filters = [
+  "All",
+  "Featured",
+  "New Arrivals",
+  "Bestsellers",
+  "Scoops",
+  "Sundaes",
+  "Shakes",
+  "Special Flavours",
+];
 
 export default function MenuPage() {
   const { products, productsLoading, previewMode, productsError } = useStore();
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("featured");
 
   const filteredProducts = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return products.filter((product) => {
-      const matchesCategory = category === "All" || product.category === category;
+    const filtered = products.filter((product) => {
+      const matchesCategory =
+        category === "All" ||
+        (category === "Featured" && Boolean(product.featured)) ||
+        (category === "New Arrivals" && product.badge === "New") ||
+        (category === "Bestsellers" && product.badge === "Bestseller") ||
+        product.category === category;
       const matchesSearch =
         !query ||
         `${product.name} ${product.description} ${product.category}`
@@ -22,7 +37,21 @@ export default function MenuPage() {
           .includes(query);
       return matchesCategory && matchesSearch;
     });
-  }, [products, category, search]);
+    return [...filtered].sort((a, b) => {
+      if (sort === "price-low") return a.price - b.price;
+      if (sort === "price-high") return b.price - a.price;
+      if (sort === "name") return a.name.localeCompare(b.name);
+      if (sort === "popular") {
+        return Number(b.badge === "Bestseller") - Number(a.badge === "Bestseller") ||
+          Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+      }
+      if (sort === "featured") {
+        return Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
+          Number(Boolean(b.badge === "Bestseller")) - Number(Boolean(a.badge === "Bestseller"));
+      }
+      return 0;
+    });
+  }, [products, category, search, sort]);
 
   return (
     <>
@@ -44,8 +73,8 @@ export default function MenuPage() {
           )}
           {productsError && <p className="error-message" role="alert">{productsError}</p>}
           <div className="menu-toolbar">
-            <div className="filter-list" aria-label="Filter menu by category">
-              {categories.map((item) => (
+            <div className="filter-list" aria-label="Filter menu">
+              {filters.map((item) => (
                 <button
                   type="button"
                   key={item}
@@ -66,6 +95,20 @@ export default function MenuPage() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
               />
+            </label>
+            <label>
+              <span className="sr-only">Sort flavours</span>
+              <select
+                className="menu-sort"
+                value={sort}
+                onChange={(event) => setSort(event.target.value)}
+              >
+                <option value="featured">Featured first</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+                <option value="popular">Bestsellers first</option>
+                <option value="name">Name: A to Z</option>
+              </select>
             </label>
           </div>
           {filteredProducts.length > 0 ? (
@@ -90,7 +133,16 @@ export default function MenuPage() {
               </button>
             </div>
           ) : productsLoading ? (
-            <p className="loading-state">Loading the menu…</p>
+            <div className="product-grid" aria-label="Loading menu">
+              {Array.from({ length: 8 }).map((_, index) => (
+                <div className="product-card-skeleton" key={index} aria-hidden="true">
+                  <div className="skeleton-image" />
+                  <div className="skeleton-line skeleton-line-wide" />
+                  <div className="skeleton-line" />
+                  <div className="skeleton-line skeleton-line-short" />
+                </div>
+              ))}
+            </div>
           ) : !productsError ? (
             <div className="empty-state">
               <h2>We&apos;re preparing the menu</h2>

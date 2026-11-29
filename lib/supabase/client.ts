@@ -11,6 +11,8 @@ export function getSupabaseBrowserClient() {
 
   if (!url || !key) return null;
 
-  client ??= createBrowserClient<Database>(url, key);
+  client ??= createBrowserClient<Database>(url, key, {
+    auth: { flowType: "pkce" },
+  });
   return client;
 }

@@ -1,17 +1,14 @@
 import { NextResponse } from "next/server";
-import { previewProducts } from "@/lib/catalog";
 import { storeCurrency, storeCurrencyConfigured } from "@/lib/currency";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 export async function GET() {
   const supabase = await getSupabaseServerClient();
   if (!supabase) {
-    return NextResponse.json({
-      products: previewProducts,
-      preview: true,
-      currency: storeCurrency,
-      currencyConfigured: storeCurrencyConfigured,
-    });
+    return NextResponse.json(
+      { error: "The product catalogue is unavailable until Supabase is configured." },
+      { status: 503 },
+    );
   }
 
   const { data, error } = await supabase
